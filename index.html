@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lixões na Amazônia — O Impacto Invisível</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --forest:    #1a3a1f;
+      --canopy:    #2d5a27;
+      --moss:      #4a7c59;
+      --earth:     #7a5c3a;
+      --clay:      #a07850;
+      --sand:      #d4b896;
+      --ash:       #3a3a3a;
+      --smoke:     #f0ece6;
+      --alert:     #e05a22;
+      --danger:    #c0392b;
+      --gold:      #d4a017;
+      --white:     #faf9f7;
+      --text:      #1e1e1e;
+      --text-muted: #6b6b6b;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 4vw;
+      background: rgba(26, 58, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(74, 124, 89, 0.3);
+      transition: all 0.3s ease;
+    }
+    nav.scrolled {
+      padding: 0.7rem 4vw;
+      background: rgba(26, 58, 31, 0.98);
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      color: var(--sand);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(212, 184, 150, 0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sand); }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--sand);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--forest);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+    .mobile-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 4vw;
+      background: none;
+      border: none;
+      color: var(--sand);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--forest);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 60% 40%, rgba(45, 90, 39, 0.4) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(122, 92, 58, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 90% 10%, rgba(224, 90, 34, 0.15) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(74,124,89,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(74,124,89,0.08) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 2rem 4vw;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--alert);
+      border: 1px solid var(--alert);
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 1s 0.2s ease both;
+    }
+    .hero-title span {
+      color: var(--alert);
+      font-style: italic;
+    }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--sand);
+      max-width: 640px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      line-height: 1.7;
+      animation: fadeInUp 1s 0.4s ease both;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 3rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 1s 0.6s ease both;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--alert);
+      line-height: 1;
+    }
+    .hero-stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-top: 0.4rem;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(212, 184, 150, 0.5);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeIn 2s 1.5s ease both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--sand), transparent);
+      animation: scrollPulse 2s 1.5s ease-in-out infinite;
+    }
+
+    /* ===== SECTION BASE ===== */
+    section {
+      padding: 7rem 4vw;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--moss);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .section-body {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #3a3a3a;
+      max-width: 720px;
+    }
+
+    /* ===== PROBLEMA ===== */
+    #problema {
+      background: var(--forest);
+      color: var(--white);
+    }
+    #problema .section-tag { color: var(--alert); }
+    #problema .section-tag::before { background: var(--alert); }
+    #problema .section-title { color: var(--white); }
+    #problema .section-body { color: var(--sand); }
+    .problema-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 4rem;
+    }
+    .problema-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(74, 124, 89, 0.2);
+      padding: 2.5rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .problema-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(74, 124, 89, 0.5);
+    }
+    .problema-icon {
+      font-size: 2rem;
+      color: var(--alert);
+      margin-bottom: 1.2rem;
+    }
+    .problema-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .problema-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(212, 184, 150, 0.8);
+    }
+
+    /* ===== CONTEXTO ===== */
+    #contexto {
+      background: var(--smoke);
+    }
+    .contexto-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .data-viz {
+      background: var(--forest);
+      border-radius: 4px;
+      padding: 2.5rem;
+      color: var(--white);
+    }
+    .data-viz h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 2rem;
+    }
+    .bar-item {
+      margin-bottom: 1.4rem;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--sand);
+      margin-bottom: 0.4rem;
+    }
+    .bar-label span:last-child {
+      font-family: 'DM Mono', monospace;
+      color: var(--alert);
+    }
+    .bar-track {
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--moss), var(--alert));
+      width: 0;
+      transition: width 1.4s ease;
+    }
+    .highlight-box {
+      background: var(--canopy);
+      border-left: 4px solid var(--alert);
+      padding: 1.5rem 2rem;
+      border-radius: 0 4px 4px 0;
+      margin-top: 2rem;
+    }
+    .highlight-box p {
+      font-size: 1.1rem;
+      color: var(--white);
+      font-weight: 600;
+      line-height: 1.6;
+    }
+    .highlight-box small {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--sand);
+      letter-spacing: 0.08em;
+    }
+
+    /* ===== GESTÃO ===== */
+    #gestao {
+      background: var(--ash);
+      color: var(--white);
+    }
+    #gestao .section-tag { color: var(--gold); }
+    #gestao .section-tag::before { background: var(--gold); }
+    #gestao .section-title { color: var(--white); }
+    #gestao .section-body { color: rgba(212,184,150,0.8); }
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .pilar {
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 2.5rem 2rem;
+      border-radius: 4px;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .pilar::before {
+      content: attr(data-num);
+      position: absolute;
+      top: -0.5rem;
+      right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+      user-select: none;
+    }
+    .pilar:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+    .pilar-icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .pilar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .pilar p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(212,184,150,0.75);
+    }
+
+    /* ===== ESTUDO DE CASO ===== */
+    #caso {
+      background: var(--danger);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    #caso::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 50%, rgba(0,0,0,0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 80% at 10% 20%, rgba(0,0,0,0.15) 0%, transparent 60%);
+    }
+    .caso-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    #caso .section-tag { color: rgba(255,255,255,0.7); }
+    #caso .section-tag::before { background: rgba(255,255,255,0.7); }
+    #caso .section-title { color: var(--white); font-size: clamp(2rem, 4vw, 3.5rem); }
+    .caso-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .caso-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 1.2rem;
+    }
+    .caso-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .fact-chip {
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 1.2rem 1.5rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .fact-chip i {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .fact-chip p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.85);
+    }
+    .fact-chip strong { color: var(--white); }
+
+    /* ===== SOLUÇÕES ===== */
+    #solucoes {
+      background: var(--white);
+    }
+    .solucoes-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 5rem;
+      align-items: end;
+    }
+    .solucoes-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .sol-card {
+      border: 2px solid var(--smoke);
+      padding: 2.5rem 2rem;
+      border-radius: 6px;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+      position: relative;
+      cursor: default;
+    }
+    .sol-card:hover {
+      border-color: var(--canopy);
+      box-shadow: 0 12px 40px rgba(45, 90, 39, 0.12);
+      transform: translateY(-6px);
+    }
+    .sol-card-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 1.5rem;
+    }
+    .sol-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .sol-card-icon.green { background: rgba(45, 90, 39, 0.1); color: var(--canopy); }
+    .sol-card-icon.earth { background: rgba(122, 92, 58, 0.1); color: var(--earth); }
+    .sol-card-icon.alert { background: rgba(224, 90, 34, 0.1); color: var(--alert); }
+    .sol-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      color: var(--forest);
+    }
+    .sol-card p {
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    .sol-card-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: var(--forest);
+      color: var(--sand);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ===== RODAPÉ ===== */
+    footer {
+      background: var(--forest);
+      color: var(--sand);
+      padding: 5rem 4vw 3rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(74,124,89,0.3);
+      margin-bottom: 3rem;
+    }
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+    .footer-brand p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(212,184,150,0.7);
+    }
+    .footer-refs h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--clay);
+      margin-bottom: 1.2rem;
+    }
+    .refs-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem 2rem;
+      list-style: none;
+    }
+    .refs-list li {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: rgba(212,184,150,0.65);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .refs-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--moss);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: rgba(212,184,150,0.4);
+    }
+    .footer-law {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--moss);
+      border: 1px solid var(--moss);
+      padding: 0.25rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+    .delay-5 { transition-delay: 0.5s; }
+
+    /* ===== KEYFRAMES ===== */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .problema-grid { grid-template-columns: 1fr; }
+      .contexto-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .pilares-grid { grid-template-columns: 1fr; }
+      .caso-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .solucoes-intro { grid-template-columns: 1fr; gap: 2rem; }
+      .solucoes-cards { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .refs-list { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 5rem 5vw; }
+      .hero-stats { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">Amazônia / Resíduos</div>
+    <ul class="nav-links">
+      <li><a href="#home">Início</a></li>
+      <li><a href="#problema">O Problema</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#gestao">Gestão</a></li>
+      <li><a href="#caso">Caso Real</a></li>
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#fontes">Fontes</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose"><i class="fa-solid fa-xmark"></i></button>
+    <a href="#home" class="mobile-link">Início</a>
+    <a href="#problema" class="mobile-link">O Problema</a>
+    <a href="#contexto" class="mobile-link">Contexto</a>
+    <a href="#gestao" class="mobile-link">Gestão</a>
+    <a href="#caso" class="mobile-link">Caso Real</a>
+    <a href="#solucoes" class="mobile-link">Soluções</a>
+    <a href="#fontes" class="mobile-link">Fontes</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Crise Socioambiental · Amazônia · 2024–2026</div>
+      <h1 class="hero-title">O Impacto<br /><span>Invisível</span><br />dos Lixões</h1>
+      <p class="hero-subtitle">
+        Na maior floresta tropical do mundo, toneladas de resíduos são descartados a céu aberto todo dia, contaminando rios, solos e comunidades inteiras. Uma crise que silencia o bioma.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="counter1">0</div>
+          <div class="hero-stat-label">municípios do AM<br />usam lixões</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">3 mil</div>
+          <div class="hero-stat-label">toneladas/dia<br />em Manaus</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">45 mil</div>
+          <div class="hero-stat-label">pessoas em risco<br />na tríplice fronteira</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Role para baixo</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- O PROBLEMA -->
+  <section id="problema">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-tag">01 / Definição</p>
+        <h2 class="section-title">O que é um lixão<br />e por que ele mata?</h2>
+        <p class="section-body">
+          Um lixão é um depósito de resíduos a céu aberto, sem estrutura de impermeabilização, sem drenagem de chorume e sem controle de gases. Na Amazônia, muitos desses lixões ficam próximos a rios e comunidades, aumentando diretamente o risco de contaminação da água, do solo e da saúde das populações ribeirinhas e urbanas.
+        </p>
+      </div>
+      <div class="problema-grid">
+        <div class="problema-card reveal delay-1">
+          <div class="problema-icon"><i class="fa-solid fa-droplet"></i></div>
+          <h3>Chorume e Lençóis Freáticos</h3>
+          <p>O líquido tóxico produzido pela decomposição dos resíduos infiltra no solo sem impermeabilização, atingindo os lençóis freáticos e os rios utilizados por comunidades ribeirinhas para beber, cozinhar e pescar.</p>
+        </div>
+        <div class="problema-card reveal delay-2">
+          <div class="problema-icon"><i class="fa-solid fa-cloud"></i></div>
+          <h3>Emissão de Metano</h3>
+          <p>A decomposição de matéria orgânica em lixões gera metano, um gás com poder de aquecimento global 80 vezes maior que o CO₂ em 20 anos. Sem captação, esse gás é liberado diretamente na atmosfera, agravando a crise climática.</p>
+        </div>
+        <div class="problema-card reveal delay-3">
+          <div class="problema-icon"><i class="fa-solid fa-mosquito"></i></div>
+          <h3>Vetores e Doenças</h3>
+          <p>A presença de lixões atrai vetores como mosquitos, ratos e baratas, propiciando a proliferação de doenças como dengue, leptospirose e hepatite A — males que afetam desproporcionalmente as populações mais vulneráveis.</p>
+        </div>
+        <div class="problema-card reveal delay-4">
+          <div class="problema-icon"><i class="fa-solid fa-person-digging"></i></div>
+          <h3>Trabalhadores Informais</h3>
+          <p>Catadores em condições insalubres compõem uma parcela invisível do sistema. Sem equipamentos de proteção, sofrem acidentes, intoxicações e problemas respiratórios crônicos, tornando a questão do lixo também uma questão de direitos trabalhistas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEXTO -->
+  <section id="contexto">
+    <div class="section-inner">
+      <div class="contexto-layout">
+        <div class="reveal-left">
+          <p class="section-tag">02 / Contexto Regional</p>
+          <h2 class="section-title">Manaus e o interior do Amazonas</h2>
+          <p class="section-body">
+            Na região amazônica, a alta sensibilidade dos ecossistemas, a rede de rios e a presença de comunidades ribeirinhas fazem com que qualquer contaminação por lixo se espalhe rapidamente. Em Manaus, estima-se que cerca de 2 a 3 mil toneladas de lixo sejam geradas por dia, grande parte ainda depositada em aterros controlados sem condições adequadas de segurança ambiental.
+          </p>
+          <p class="section-body" style="margin-top:1rem;">
+            No interior do Amazonas, quase todos os municípios descartam seus resíduos em lixões a céu aberto, sem sistemas de tratamento ou reciclagem. A Amazônia brasileira apresenta manejo de resíduos sólidos urbano bastante precário, abaixo da média nacional e longe dos objetivos da Agenda 2030.
+          </p>
+          <div class="highlight-box">
+            <p>"A região permanece crítica em termos de destinação final de resíduos, com significativa parte dos municípios dependentes de lixões."</p>
+            <small>Periódico REASE, 2023 · UTFPR</small>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <div class="data-viz">
+            <h4>Situação da destinação de resíduos · Amazônia</h4>
+            <div class="bar-item">
+              <div class="bar-label"><span>Municípios com lixão a céu aberto</span><span class="bar-pct">~85%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label"><span>Sem coleta seletiva estruturada</span><span class="bar-pct">~90%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label"><span>Sem tratamento de chorume</span><span class="bar-pct">~95%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="95"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label"><span>Abaixo da média nacional</span><span class="bar-pct">100%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+            </div>
+            <div class="bar-item">
+              <div class="bar-label"><span>Com aterro sanitário adequado</span><span class="bar-pct">~5%</span></div>
+              <div class="bar-track"><div class="bar-fill" data-width="5"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESTÃO -->
+  <section id="gestao">
+    <div class="section-inner">
+      <div class="reveal">
+        <p class="section-tag">03 / Fundamentação Teórica</p>
+        <h2 class="section-title">Gestão Integrada de<br />Resíduos Sólidos na Amazônia</h2>
+        <p class="section-body">
+          A literatura especializada ressalta a importância da <strong style="color:var(--gold)">Gestão Integrada de Resíduos Sólidos (GIRS)</strong>, que articula a União, estados e municípios em planos participativos voltados à redução na fonte, coleta seletiva, reutilização, reciclagem e destinação final adequada.
+        </p>
+      </div>
+      <div class="pilares-grid">
+        <div class="pilar reveal delay-1" data-num="1">
+          <div class="pilar-icon"><i class="fa-solid fa-recycle"></i></div>
+          <h3>Economia Circular</h3>
+          <p>A perspectiva de economia circular surge como alternativa técnica e financeira, reduzindo a pressão sobre lixões e promovendo inclusão de catadores e cooperativas na cadeia produtiva.</p>
+        </div>
+        <div class="pilar reveal delay-2" data-num="2">
+          <div class="pilar-icon"><i class="fa-solid fa-route"></i></div>
+          <h3>Desafios Logísticos</h3>
+          <p>A gestão adequada dos resíduos é um dos grandes desafios do saneamento básico na Amazônia, exigindo superação de logística, custos elevados e fragilidades institucionais em áreas remotas.</p>
+        </div>
+        <div class="pilar reveal delay-3" data-num="3">
+          <div class="pilar-icon"><i class="fa-solid fa-people-group"></i></div>
+          <h3>Participação Social</h3>
+          <p>Experiências em municípios amazônicos demonstram que é possível construir planos de gestão de resíduos com forte participação social, mas enfrentam entraves econômicos e políticos estruturais.</p>
+        </div>
+        <div class="pilar reveal delay-4" data-num="4">
+          <div class="pilar-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <h3>Aproveitamento Energético</h3>
+          <p>A conversão de resíduos em biogás e biometano surge como solução técnica e econômica, com projetos de PPPs já explorados em centros urbanos da região.</p>
+        </div>
+        <div class="pilar reveal delay-5" data-num="5">
+          <div class="pilar-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3>Lei 12.305/2010 (PNRS)</h3>
+          <p>A Política Nacional de Resíduos Sólidos estabeleceu a eliminação gradual dos lixões, mas muitos municípios da Amazônia ainda não cumpriram esse prazo legal, mantendo sistemas ambientalmente inadequados.</p>
+        </div>
+        <div class="pilar reveal delay-2" data-num="6">
+          <div class="pilar-icon"><i class="fa-solid fa-seedling"></i></div>
+          <h3>Educação Ambiental</h3>
+          <p>A intervenção deve incluir educação ambiental e programas de redução de resíduos nas comunidades urbanas e ribeirinhas, alinhados a projetos de gestão participativa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDO DE CASO -->
+  <section id="caso">
+    <div class="caso-inner">
+      <div class="reveal">
+        <p class="section-tag">04 / Estudo de Caso</p>
+        <h2 class="section-title">O Lixão Flutuante:<br />uma crise diplomática</h2>
+      </div>
+      <div class="caso-layout">
+        <div class="caso-text reveal-left delay-1">
+          <p>
+            Um exemplo emblemático é o <strong>lixão "flutuante" na fronteira Brasil-Peru</strong>, na cidade de Islândia (Loreto, Peru), cujo depósito de lixo descarta toneladas de resíduos diretamente em área alagada, contaminando o rio Javarizinho, que deságua na região de Benjamin Constant (AM).
+          </p>
+          <p>
+            Esse cenário transformou-se em um problema diplomático entre Brasil e Peru, exigindo ações conjuntas entre órgãos ambientais, de saúde e autoridades diplomáticas dos dois países.
+          </p>
+          <p>
+            O caso evidencia que a crise dos resíduos sólidos na Amazônia ultrapassa fronteiras municipais e estaduais — tornando-se um problema de soberania ambiental e saúde internacional.
+          </p>
+        </div>
+        <div class="caso-facts reveal-right delay-2">
+          <div class="fact-chip">
+            <i class="fa-solid fa-users"></i>
+            <p><strong>~45 mil habitantes</strong> em risco de contaminação hídrica nas comunidades afetadas pelo Rio Javarizinho.</p>
+          </div>
+          <div class="fact-chip">
+            <i class="fa-solid fa-water"></i>
+            <p>Resíduos descartados diretamente em <strong>área alagada</strong>, migrando para o rio durante cheias sazonais.</p>
+          </div>
+          <div class="fact-chip">
+            <i class="fa-solid fa-flag"></i>
+            <p>Problema <strong>diplomático bilateral</strong> entre Brasil e Peru, exigindo intervenção dos Ministérios das Relações Exteriores.</p>
+          </div>
+          <div class="fact-chip">
+            <i class="fa-solid fa-sun"></i>
+            <p>Durante a <strong>seca de 2025</strong>, o lixão ficou completamente exposto, agravando a exposição de resíduos ao rio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUÇÕES -->
+  <section id="solucoes">
+    <div class="section-inner">
+      <div class="solucoes-intro">
+        <div class="reveal-left">
+          <p class="section-tag">05 / Intervenção</p>
+          <h2 class="section-title">Três eixos para<br />mudar esse cenário</h2>
+        </div>
+        <div class="reveal-right">
+          <p class="section-body">
+            Com base na fundamentação teórica e nos diagnósticos da região, a proposta de intervenção estrutura-se em três eixos principais que se complementam: encerramento dos lixões, fortalecimento da reciclagem e adoção de tecnologias de aproveitamento de resíduos.
+          </p>
+        </div>
+      </div>
+      <div class="solucoes-cards">
+        <div class="sol-card reveal delay-1">
+          <div class="sol-card-num">Eixo 01</div>
+          <div class="sol-card-badge">Urgente</div>
+          <div class="sol-card-icon green"><i class="fa-solid fa-trash-arrow-up"></i></div>
+          <h3>Fechar e Substituir Lixões</h3>
+          <p>Implantação de aterros sanitários regionais com impermeabilização, monitoramento de chorume e captura de gases, reduzindo a dispersão de depósitos e concentrando a gestão em estruturas técnicas adequadas.</p>
+        </div>
+        <div class="sol-card reveal delay-2">
+          <div class="sol-card-num">Eixo 02</div>
+          <div class="sol-card-icon earth"><i class="fa-solid fa-recycle"></i></div>
+          <h3>Fortalecer a Reciclagem</h3>
+          <p>Apoio a cooperativas de catadores e promoção de logística reversa de embalagens e plásticos, em conformidade com a Lei Nacional de Resíduos Sólidos. Geração de renda e inclusão social como parte do sistema.</p>
+        </div>
+        <div class="sol-card reveal delay-3">
+          <div class="sol-card-num">Eixo 03</div>
+          <div class="sol-card-icon alert"><i class="fa-solid fa-bolt"></i></div>
+          <h3>Tecnologias de Aproveitamento</h3>
+          <p>Implementação de aproveitamento energético de biogás e biometano, com projetos de Parcerias Público-Privadas (PPPs) já explorados em grandes centros urbanos da região amazônica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ / FONTES -->
+  <footer id="fontes">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h2>Lixões na<br />Amazônia</h2>
+          <p>Material de pesquisa acadêmica sobre a crise dos resíduos sólidos na Amazônia brasileira, seus impactos socioambientais e propostas de intervenção baseadas em evidências.</p>
+          <br />
+          <div class="footer-law">Lei 12.305/2010 — PNRS</div>
+        </div>
+        <div class="footer-refs">
+          <h4>Referências Bibliográficas</h4>
+          <ul class="refs-list">
+            <li>SciELO / Urbanismo. Panorama da disposição de RSU e impactos socioambientais nos estados da Amazônia, 2021.</li>
+            <li>Humanas Blog SciELO. Manejo de resíduos sólidos urbanos e os estados da Amazônia, 2021.</li>
+            <li>G1 / Jornal Nacional. Riscos do lixão a céu aberto na tríplice fronteira Brasil-Colômbia-Peru, 2025.</li>
+            <li>G1 Amazônia. Governo Federal e descarte irregular de plástico nos rios do Amazonas, 2026.</li>
+            <li>Periódico REASE. Destinação inadequada de RSU, degradação e desafios do saneamento, 2023.</li>
+            <li>ClimaInfo. Lixão flutuante na Amazônia vira problema diplomático Brasil-Peru, 2025.</li>
+            <li>IBAM. Gestão Integrada de Resíduos Sólidos na Amazônia, 2023.</li>
+            <li>CONFEA / CONTECC 2024. Gestão de resíduos sólidos e reciclagem — desafios e soluções para a Amazônia.</li>
+            <li>Ministério da Saúde (Brasil). Gestão Integrada de Resíduos Sólidos na Amazônia, 2023.</li>
+            <li>Periódico Foco. Impactos ambientais da destinação inadequada de RSU, 2024.</li>
+            <li>UFAM / SciELO. Impactos socioambientais em estados da Amazônia brasileira, 2021.</li>
+            <li>ISA. Gestão Integrada de RSU na Amazônia: gestão participativa, 2001.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024–2026 · Pesquisa Acadêmica · Universidade / Instituto</p>
+        <p>Conteúdo baseado em fontes científicas e jornalísticas verificadas</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // NAV SCROLL
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // MOBILE MENU
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('mobileMenu');
+    const close = document.getElementById('mobileClose');
+    toggle.addEventListener('click', () => menu.classList.add('open'));
+    close.addEventListener('click', () => menu.classList.remove('open'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => menu.classList.remove('open'));
+    });
+
+    // SCROLL REVEAL
+    const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // BAR ANIMATION
+    const bars = document.querySelectorAll('.bar-fill');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const w = entry.target.dataset.width;
+          entry.target.style.width = w + '%';
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(bar => barObserver.observe(bar));
+
+    // COUNTER ANIMATION
+    function animateCounter(el, target, suffix = '') {
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = current + suffix;
+      }, 30);
+    }
+    const counter1 = document.getElementById('counter1');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(counter1, 62, '+');
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counterObserver.observe(counter1);
+  </script>
+</body>
+</html>
